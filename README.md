@@ -4,7 +4,8 @@ SafeStart Memory Coach is a wallet-safety tutor that remembers a learner across 
 
 **Future AGI Hacks entry**
 
-- Team: SafeStart, solo builder Jubayer Hossain
+- Team: SafeStart, solo builder [Jubayer Hossain](https://github.com/Jubayer340)
+- Public repository: https://github.com/Jubayer340/safestart-memory-coach
 - Problem statement: **06 Open innovation**
 - Track: **02 Best agent that remembers**
 - Required Future AGI technology: **Omega Memory** through the public `@future-agi/omega-memory` package
