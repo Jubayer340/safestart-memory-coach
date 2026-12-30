@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeStart Memory Coach</title>
+<meta name="description" content="A wallet-safety tutor that remembers weak spots with Future AGI Omega Memory.">
+<style>
+:root{--bg:#071512;--panel:#0d241e;--panel2:#123128;--ink:#f2fff9;--muted:#a8c8bb;--green:#35d99a;--violet:#8b7cff;--gold:#ffd166;--line:#245244;--danger:#ff7a90}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 0,#174c3b 0,transparent 34rem),radial-gradient(circle at 90% 10%,#2b2760 0,transparent 30rem),var(--bg);color:var(--ink)}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 44px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:center;margin:18px 0 24px}.brand{display:flex;gap:16px;align-items:center}.logo{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--green),var(--violet));font-size:30px;font-weight:900;color:#06120e;box-shadow:0 18px 50px #0008}h1{margin:0;font-size:clamp(30px,5vw,56px);letter-spacing:-.04em}.sub{color:var(--muted);max-width:720px;line-height:1.55}.badge{border:1px solid var(--line);background:#0d241ecc;border-radius:999px;padding:10px 14px;color:#c9ffe9;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:18px}.card{background:linear-gradient(180deg,#102b23ee,#0a1f19ee);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 24px 70px #0006}.card h2{margin:0 0 6px;font-size:20px}.hint{color:var(--muted);font-size:14px;line-height:1.5}
+.controls{display:grid;grid-template-columns:1fr auto auto;gap:10px;margin:16px 0}input,button{font:inherit}input{background:#061711;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:13px 14px;outline:none}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #35d99a33}button{border:0;border-radius:14px;padding:13px 16px;font-weight:750;cursor:pointer;background:var(--green);color:#04140d}button.secondary{background:#173a30;color:var(--ink);border:1px solid var(--line)}button.danger{background:#3a1720;color:#ffd7de;border:1px solid #713044}
+#chat{height:430px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:6px 2px 14px}.msg{max-width:88%;padding:14px 16px;border-radius:18px;line-height:1.55;white-space:pre-wrap}.user{align-self:flex-end;background:linear-gradient(135deg,#35d99a,#7ee8c3);color:#04140d;border-bottom-right-radius:6px}.agent{align-self:flex-start;background:#173a30;border:1px solid var(--line);border-bottom-left-radius:6px}.composer{display:grid;grid-template-columns:1fr auto;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:#0a211a;color:#c9ffe9;border:1px solid var(--line);padding:9px 11px;border-radius:999px;font-size:13px}
+.memory{display:grid;gap:12px;margin-top:16px}.memory section{background:#081b15;border:1px solid var(--line);border-radius:16px;padding:14px}.memory h3{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}.empty{color:var(--muted)}dl{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;margin:0}dt{color:var(--muted);text-transform:capitalize}dd{margin:0;font-weight:650}.bar{height:8px;background:#1b3d32;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--green))}
+.trace{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#b9f5dc;white-space:pre-wrap;word-break:break-word}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.step{background:#0a211acc;border:1px solid var(--line);border-radius:18px;padding:16px}.step b{color:var(--green)}footer{color:var(--muted);text-align:center;margin-top:26px;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.controls{grid-template-columns:1fr}.steps{grid-template-columns:1fr}#chat{height:380px}.msg{max-width:96%}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="brand"><div class="logo">S</div><div><h1>SafeStart Memory Coach</h1><p class="sub">A wallet-safety tutor that remembers your weak spots in a new conversation, updates changed facts, and forgets when you ask. Powered by Future AGI Omega Memory.</p></div></div>
+    <div class="badge">Track 02 · Best agent that remembers</div>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-label="Chat">
+      <h2>Talk to your coach</h2>
+      <p class="hint">Use the same user ID in a new conversation to prove memory. Change the user ID to prove isolation.</p>
+      <div class="controls">
+        <input id="userId" value="judge-demo" aria-label="User ID">
+        <button class="secondary" id="newChat">New conversation</button>
+        <button class="danger" id="forgetAll">Forget all</button>
+      </div>
+      <div id="chat" aria-live="polite"></div>
+      <form class="composer" id="composer">
+        <input id="message" autocomplete="off" placeholder="Try: I struggle with token approvals" aria-label="Message">
+        <button type="submit">Send</button>
+      </form>
+      <div class="chips">
+        <button class="chip" data-text="My name is Alex and I prefer Bangla">Remember profile</button>
+        <button class="chip" data-text="I struggle with phishing links">Save weak spot</button>
+        <button class="chip" data-text="Quiz me">Practice quiz</button>
+        <button class="chip" data-text="What do you remember about me?">Recall memory</button>
+        <button class="chip" data-text="Forget my language">Forget one fact</button>
+      </div>
+    </section>
+
+    <aside class="card" aria-label="Memory and trace">
+      <h2>Omega Memory</h2>
+      <p class="hint">Scoped to this user ID. Secrets are refused before storage.</p>
+      <div class="memory" id="memory"></div>
+      <h2 style="margin-top:22px">Latest trace</h2>
+      <p class="hint">Guard, memory search/write, action, scores, and latency for observability.</p>
+      <div class="trace" id="trace">No turn yet.</div>
+    </aside>
+  </div>
+
+  <section class="steps">
+    <div class="step"><b>1. Remember</b><p class="hint">Tell it your language, level, goal, or weak spot.</p></div>
+    <div class="step"><b>2. Return</b><p class="hint">Start a new conversation with the same user ID and ask what it knows.</p></div>
+    <div class="step"><b>3. Change and forget</b><p class="hint">Update a fact, then ask it to forget that fact and verify the panel.</p></div>
+  </section>
+  <footer>Built by Jubayer Hossain, solo team SafeStart. No wallet connection, signing, deposit, or secret storage.</footer>
+</main>
+<script>
+const chat=document.querySelector('#chat'), memory=document.querySelector('#memory'), trace=document.querySelector('#trace');
+let sessionId='session-'+Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.append(d);chat.scrollTop=chat.scrollHeight;}
+function renderMemory(m){
+  const facts=Object.entries(m.facts||{});
+  const weak=Object.entries(m.weakSpots||{});
+  memory.innerHTML=`
+   <section><h3>Facts</h3>${facts.length?`<dl>${facts.map(([k,v])=>`<dt>${esc(k.replaceAll('_',' '))}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'<div class="empty">No facts saved yet.</div>'}</section>
+   <section><h3>Weak spots</h3>${weak.length?weak.map(([k,v])=>`<div><strong>${esc(v.title)}</strong><div class="hint">${Math.round(v.confidence*100)}% confidence · ${v.mistakes} mistakes · ${v.correct} correct</div><div class="bar"><i style="width:${Math.round(v.confidence*100)}%"></i></div></div>`).join(''):'<div class="empty">No weak spots tracked yet.</div>'}</section>
+   <section><h3>Records</h3><strong>${m.recordCount||0}</strong> <span class="hint">scoped Omega Memory records</span></section>`;
+}
+async function refresh(){const id=document.querySelector('#userId').value.trim()||'judge-demo';const r=await fetch('/api/memory?userId='+encodeURIComponent(id));renderMemory(await r.json());}
+async function send(text){
+  if(!text.trim())return;add(text,'user');
+  const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({userId:document.querySelector('#userId').value.trim(),sessionId,message:text})});
+  const data=await r.json();add(data.reply||data.error||'Something went wrong.','agent');
+  if(data.memory)renderMemory(data.memory);
+  if(data.trace)trace.textContent=JSON.stringify({action:data.action,steps:data.trace.steps,scores:data.trace.scores,latencyMs:data.trace.latencyMs},null,2);
+}
+document.querySelector('#composer').addEventListener('submit',e=>{e.preventDefault();const input=document.querySelector('#message');send(input.value);input.value='';});
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>send(b.dataset.text)));
+document.querySelector('#newChat').addEventListener('click',()=>{sessionId='session-'+Math.random().toString(36).slice(2,9);chat.innerHTML='';add('New conversation started. Same user ID, so I can still recall your Omega Memory. Ask: What do you remember about me?','agent');refresh();});
+document.querySelector('#forgetAll').addEventListener('click',async()=>{const id=document.querySelector('#userId').value.trim();const r=await fetch('/api/forget',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({userId:id,request:'forget everything'})});const d=await r.json();add(`Forgot ${d.deleted} records. Verified: ${d.verified}.`,'agent');renderMemory(d.memory);});
+document.querySelector('#userId').addEventListener('change',refresh);
+add('Hello. Tell me your preferred language, experience level, or a wallet-safety weak spot. Then start a new conversation and test my memory.','agent');refresh();
+</script>
+</body>
+</html>
