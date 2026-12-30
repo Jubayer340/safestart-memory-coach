@@ -1,6 +1,6 @@
 # Future AGI Hacks submission draft
 
-Use this after organiser approval and after the public repository URL is final. Do not submit a placeholder repo link.
+Use this after organiser approval and after checking the exact Spaces dashboard fields.
 
 ## Project name
 
@@ -9,6 +9,8 @@ SafeStart Memory Coach
 ## Team
 
 SafeStart - Jubayer Hossain, solo
+
+GitHub profile: https://github.com/Jubayer340
 
 ## Problem statement
 
@@ -70,7 +72,9 @@ npm run eval
 
 ## Public repository
 
-TODO before submission: paste the final public GitHub repository URL here after pushing and fresh-clone verification.
+https://github.com/Jubayer340/safestart-memory-coach
+
+Fresh-clone verification completed: npm install, npm test 6/6 passed, npm run eval 10/10 passed.
 
 ## Demo video
 
